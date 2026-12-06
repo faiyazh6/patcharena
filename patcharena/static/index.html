@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="PatchArena compares competing code patches with reproducible test evidence."
+    />
+    <title>PatchArena — Evidence before instinct</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="PatchArena home">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span><span></span>
+        </span>
+        <span>PatchArena</span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#compare">Compare</a>
+        <a href="#history">History</a>
+        <a href="https://github.com" target="_blank" rel="noreferrer">GitHub ↗</a>
+      </nav>
+      <div class="server-pill"><span></span> Local only</div>
+    </header>
+
+    <main id="top">
+      <section class="hero">
+        <div class="eyebrow"><span>01</span> Human judgment, better evidence</div>
+        <h1>Put competing patches<br /><em>in the arena.</em></h1>
+        <p>
+          Apply two proposed solutions to the same committed codebase. Run the same checks.
+          Compare the evidence. You make the call.
+        </p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#compare">Start a comparison <span>↓</span></a>
+          <button class="button button-quiet" id="load-demo-top" type="button">
+            Load the guided demo
+          </button>
+        </div>
+        <div class="trust-row" aria-label="Product principles">
+          <div><strong>Isolated</strong><span>Disposable Git worktrees</span></div>
+          <div><strong>Reproducible</strong><span>Same commit, same command</span></div>
+          <div><strong>Human-led</strong><span>Evidence informs; you decide</span></div>
+        </div>
+      </section>
+
+      <section class="workspace" id="compare">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow"><span>02</span> New comparison</div>
+            <h2>Set the ground truth.</h2>
+          </div>
+          <button class="text-button" id="load-demo" type="button">Load demo data ↗</button>
+        </div>
+
+        <div class="setup-grid">
+          <label class="field field-wide">
+            <span class="field-label">Repository path <b>Committed HEAD is used</b></span>
+            <input id="repository" type="text" placeholder="/Users/you/code/project" autocomplete="off" />
+          </label>
+          <label class="field">
+            <span class="field-label">Check command <b>No shell operators</b></span>
+            <input id="check-command" type="text" placeholder="python3 -m pytest -q" autocomplete="off" />
+          </label>
+          <label class="field field-small">
+            <span class="field-label">Timeout <b>Seconds</b></span>
+            <input id="timeout" type="number" min="1" max="600" value="120" />
+          </label>
+          <label class="field field-full">
+            <span class="field-label">Task being solved</span>
+            <textarea id="task" rows="2" placeholder="Describe the bug, feature, or acceptance criteria."></textarea>
+          </label>
+        </div>
+
+        <div class="candidate-grid">
+          <article class="candidate-editor candidate-a">
+            <div class="candidate-header">
+              <span class="candidate-letter">A</span>
+              <label>
+                <span>Candidate name</span>
+                <input id="candidate-a-name" type="text" value="Candidate A" maxlength="80" />
+              </label>
+            </div>
+            <label class="patch-field">
+              <span>Unified diff</span>
+              <textarea
+                id="candidate-a-patch"
+                spellcheck="false"
+                placeholder="diff --git a/module.py b/module.py&#10;--- a/module.py&#10;+++ b/module.py"
+              ></textarea>
+            </label>
+          </article>
+
+          <div class="versus" aria-hidden="true"><span>VS</span></div>
+
+          <article class="candidate-editor candidate-b">
+            <div class="candidate-header">
+              <span class="candidate-letter">B</span>
+              <label>
+                <span>Candidate name</span>
+                <input id="candidate-b-name" type="text" value="Candidate B" maxlength="80" />
+              </label>
+            </div>
+            <label class="patch-field">
+              <span>Unified diff</span>
+              <textarea
+                id="candidate-b-patch"
+                spellcheck="false"
+                placeholder="diff --git a/module.py b/module.py&#10;--- a/module.py&#10;+++ b/module.py"
+              ></textarea>
+            </label>
+          </article>
+        </div>
+
+        <div class="run-row">
+          <p><strong>Before you run:</strong> the check command executes locally inside temporary worktrees.</p>
+          <button class="button button-run" id="run-evaluation" type="button">
+            <span class="run-icon">▶</span>
+            <span class="button-label">Run both candidates</span>
+          </button>
+        </div>
+        <div class="alert" id="alert" role="alert" hidden></div>
+      </section>
+
+      <section class="results-section" id="results" hidden>
+        <div class="section-heading result-heading">
+          <div>
+            <div class="eyebrow"><span>03</span> The evidence</div>
+            <h2 id="result-verdict">Results are in.</h2>
+          </div>
+          <div class="commit-pill" id="commit-pill"></div>
+        </div>
+        <div class="result-grid" id="result-grid"></div>
+
+        <section class="decision-card">
+          <div class="decision-copy">
+            <div class="eyebrow"><span>04</span> Your judgment</div>
+            <h2>Evidence gets a vote.<br />You get the final say.</h2>
+            <p>
+              Choose the response you would trust in production, then capture the reason. The
+              decision becomes part of your local evaluation history.
+            </p>
+          </div>
+          <form id="review-form">
+            <fieldset>
+              <legend>Which response is better?</legend>
+              <div class="winner-options">
+                <label><input type="radio" name="winner" value="A" /><span>A</span></label>
+                <label><input type="radio" name="winner" value="B" /><span>B</span></label>
+                <label><input type="radio" name="winner" value="Tie" /><span>Tie</span></label>
+                <label><input type="radio" name="winner" value="Neither" /><span>Neither</span></label>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>What mattered?</legend>
+              <div class="criteria-options">
+                <label><input type="checkbox" value="Correctness" /><span>Correctness</span></label>
+                <label><input type="checkbox" value="Code quality" /><span>Code quality</span></label>
+                <label><input type="checkbox" value="Scope" /><span>Appropriate scope</span></label>
+                <label><input type="checkbox" value="Test quality" /><span>Test quality</span></label>
+              </div>
+            </fieldset>
+            <label class="field rationale-field">
+              <span class="field-label">Decision notes</span>
+              <textarea id="rationale" rows="4" placeholder="Why is this the stronger response?"></textarea>
+            </label>
+            <button class="button button-primary decision-submit" type="submit">Save decision</button>
+            <p class="saved-message" id="saved-message" hidden>Decision saved to local history ✓</p>
+          </form>
+        </section>
+      </section>
+
+      <section class="history-section" id="history">
+        <div class="section-heading">
+          <div>
+            <div class="eyebrow"><span>05</span> Evaluation history</div>
+            <h2>Build a trail of judgment.</h2>
+          </div>
+          <button class="text-button" id="refresh-history" type="button">Refresh ↻</button>
+        </div>
+        <div class="history-list" id="history-list">
+          <div class="history-empty">No evaluations yet. Load the demo to run your first arena.</div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <a class="brand footer-brand" href="#top"><span class="brand-mark"><span></span><span></span></span>PatchArena</a>
+      <p>Built for careful humans reviewing fast machines.</p>
+      <p>Runs locally. Your code stays yours.</p>
+    </footer>
+
+    <script src="/app.js" defer></script>
+  </body>
+</html>
+

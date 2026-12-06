@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "patcharena"
+version = "0.1.0"
+description = "Compare competing code patches with reproducible evidence."
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "PatchArena contributors"}]
+dependencies = []
+
+[project.scripts]
+patcharena = "patcharena.server:main"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.setuptools.package-data]
+patcharena = ["static/*"]
+
